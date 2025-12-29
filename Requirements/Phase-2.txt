@@ -1,0 +1,418 @@
+PHASE 2 — ENGINEERING, ARCHITECTURE & DEVELOPMENT SETUP (Execution Manual)
+
+Before starting, create new structure folders:
+
+engineering/
+seo/
+cicd/
+monitoring/
+repo-setup/
+
+
+We will fill these with planned architecture and documentation.
+
+2.1 — Finalize Technology Stack
+
+File:
+engineering/tech-stack.md
+
+Write:
+
+Final Chosen Stack
+Purpose	Tool
+Framework	Next.js (Latest, App Router)
+Language	TypeScript
+Styling	Tailwind CSS
+Content	MDX (to start), optional Sanity later
+Blog	MDX
+Forms	API Route + Resend/Nodemailer
+Deployment	Vercel
+Analytics	GA4 + Search Console
+Monitoring	Vercel Analytics / Optional Sentry
+Why Next.js?
+
+Document:
+
+SEO ready
+
+Static + SSR hybrid
+
+Extremely fast
+
+Built-in routing
+
+Edge-ready
+
+Ideal for blogs + portfolios
+
+Huge ecosystem
+
+State:
+
+This stack balances speed, simplicity, scalability, and professional credibility.
+
+2.2 — Repository Setup & Standards
+
+Create folder:
+repo-setup/
+
+Step 1 — Repository Initialization
+
+Repository name recommendation:
+piyush-devops-portfolio
+
+Initialize:
+
+README.md
+
+LICENSE (MIT recommended)
+
+.gitignore
+
+Prettier
+
+ESLint
+
+Add in README:
+
+Project Purpose
+
+Tech Stack
+
+Setup instructions
+
+Development commands
+
+This is professionalism.
+
+Step 2 — Branching Strategy
+
+File:
+repo-setup/branching-strategy.md
+
+Write:
+
+main = production
+dev = development integration
+feature/* = per feature
+
+
+Examples:
+
+feature/home
+
+feature/blog
+
+feature/services
+
+Step 3 — Commit Standard
+
+Document:
+
+feat: new feature
+fix: bug fix
+docs: documentation
+style: UI
+refactor: code restructuring
+perf: performance improvement
+chore: configs
+
+
+Example:
+
+feat: add home hero section structure
+
+
+This keeps repo world-class.
+
+2.3 — Folder Architecture
+
+File:
+engineering/folder-architecture.md
+
+Next.js App Folder Architecture
+
+Use:
+
+/
+app/
+  layout.tsx
+  page.tsx
+  about/
+  blog/
+  services/
+  portfolio/
+  projects/[slug]/
+  contact/
+components/
+  ui/
+  layout/
+  sections/
+lib/
+styles/
+public/
+content/
+
+Purpose Explanation
+
+Write:
+
+app/ → routing + server components
+
+components/ → reusable UI components
+
+sections/ → homepage & page-based sectional UI
+
+lib/ → utils, constants, SEO configs
+
+styles/ → global css
+
+content/ → MDX blog + project files
+
+public/ → static assets
+
+This creates separation of concerns.
+
+2.4 — Base Application Build
+
+Perform in order.
+
+1️⃣ Create Project
+
+Run:
+
+npx create-next-app@latest
+
+
+Enable:
+
+TypeScript ✔️
+
+ESLint ✔️
+
+Tailwind ✔️
+
+App Router ✔️
+
+2️⃣ Tailwind Setup
+
+Already auto-installed but verify:
+
+globals.css
+
+tailwind.config.js
+
+Theme fonts configured
+
+Add fonts later matching Phase 1 decisions.
+
+3️⃣ Layout Setup
+
+Edit:
+app/layout.tsx
+
+Include:
+
+lang
+
+metadata placeholder
+
+global styles
+
+4️⃣ Create Temporary Routing Pages
+
+Create:
+
+about/page.tsx
+services/page.tsx
+portfolio/page.tsx
+contact/page.tsx
+blog/page.tsx
+resume/page.tsx (optional)
+
+
+Inside each:
+“Under Construction”
+
+Purpose:
+Architecture first. UI later.
+
+2.5 — Performance Architecture
+
+File:
+engineering/performance-strategy.md
+
+Write:
+
+Performance KPIs
+
+Lighthouse ≥ 90
+
+LCP < 2.5s
+
+CLS < 0.1
+
+Minimal JavaScript
+
+SSR / Static preferred
+
+Performance Rules
+
+Commit to:
+
+✔ Use next/image
+✔ Lazy load images
+✔ Avoid animation-heavy libs
+✔ Prefer CSS over JS motion
+✔ Server components default
+✔ Avoid client components unless needed
+✔ Minimal 3rd-party scripts
+
+This shows real engineering mindset.
+
+2.6 — SEO ENGINEERING
+
+File:
+seo/seo-architecture.md
+
+Write:
+
+SEO Objectives
+
+High credibility presence
+
+Search visibility
+
+Strong metadata
+
+Proper crawling
+
+Must Implement
+
+1️⃣ metadata in every page
+2️⃣ Dynamic openGraph
+3️⃣ Canonical URLs
+4️⃣ Structured Data
+5️⃣ Sitemap.xml
+6️⃣ robots.txt
+7️⃣ Twitter Cards
+
+Baseline Example (later in coding phase):
+
+export const metadata = {
+ title: "",
+ description: "",
+ openGraph: {},
+}
+
+
+SEO is an engineering problem — not decoration.
+
+2.7 — ACCESSIBILITY ENGINEERING
+
+File:
+engineering/accessibility-architecture.md
+
+Commit to:
+
+✔ semantic HTML
+✔ heading hierarchy
+✔ alt text always
+✔ keyboard navigation
+✔ visible focus rings
+✔ WCAG AA contrast
+✔ no inaccessible UI
+
+Professional engineers respect accessibility.
+
+2.8 — SECURITY ARCHITECTURE
+
+File:
+engineering/security.md
+
+Rules:
+
+No exposed API keys
+
+Use .env
+
+Input validation always
+
+Server-side email form validation
+
+No unsafe eval
+
+Optional rate limiting
+
+Portfolio = professional product.
+
+2.9 — CI/CD Setup
+
+Folder:
+cicd/plan.md
+
+Deployment:
+Vercel
+
+Steps to write:
+1️⃣ Push to GitHub
+2️⃣ Connect Vercel
+3️⃣ Auto deploy main
+4️⃣ Preview deploys for PR
+5️⃣ Setup env variables section
+
+Pipeline Rules
+
+Push to main → production
+
+PR → preview
+
+Track deployments
+
+Enable analytics
+
+Optional Future CI Enhancements
+
+Lighthouse CI
+
+Playwright E2E Testing
+
+This makes your portfolio DevOps-grade.
+
+2.10 — Monitoring & Reliability
+
+File:
+monitoring/plan.md
+
+Baseline Monitoring:
+
+Vercel Analytics
+
+Google Analytics
+
+Google Search Console
+
+Optional Professional Upgrade:
+
+Sentry
+
+Why?
+Because DevOps portfolios should not just look technical — they should operate technically.
+
+PHASE 2 SUCCESS CRITERIA
+
+Phase 2 is done ONLY when:
+
+✔ Tech stack documented
+✔ Repo created professionally
+✔ Branch strategy exists
+✔ Commit convention defined
+✔ Architecture documented
+✔ Next.js base bootstrapped
+✔ Pages scaffolded
+✔ Performance strategy written
+✔ SEO architecture documented
+✔ Accessibility enforced
+✔ Security rules defined
+✔ CI/CD plan created
+✔ Monitoring plan created
