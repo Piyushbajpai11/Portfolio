@@ -43,7 +43,7 @@ export default function Header() {
             transition={{ duration: 0.2 }}
           >
             <Link href="/" className="text-xl font-bold text-text-primary">
-              <span className="accent-gradient">DevOps</span> Portfolio
+              <span className="accent-gradient">Piyush Bajpai</span>
             </Link>
           </motion.div>
 

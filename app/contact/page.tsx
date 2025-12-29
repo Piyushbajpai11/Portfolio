@@ -87,10 +87,10 @@ export default function Contact() {
                 <p className="text-text-secondary">
                   You can also email directly at:{' '}
                   <a
-                    href="mailto:contact@example.com"
-                    className="text-accent hover:underline"
+                    href="mailto:bajpaipiyush791@gmail.com"
+                    className="text-accent-primary hover:underline"
                   >
-                    contact@example.com
+                    bajpaipiyush791@gmail.com
                   </a>
                 </p>
               </div>

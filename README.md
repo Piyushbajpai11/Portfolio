@@ -80,7 +80,7 @@ Before you begin, ensure you have the following installed:
 ### **1. Clone the Repository**
 
 ```bash
-git clone https://github.com/yourusername/devops-portfolio.git
+git clone https://github.com/Piyushbajpai11/devops-portfolio.git
 cd devops-portfolio
 ```
 
@@ -187,7 +187,7 @@ Create a `.env.local` file in the root directory:
 # Contact Form (Optional - configure email service)
 EMAIL_SERVICE_API_KEY=your_api_key_here
 EMAIL_FROM=noreply@yourdomain.com
-EMAIL_TO=your-email@example.com
+EMAIL_TO=bajpaipiyush791@gmail.com
 
 # Analytics (Optional)
 NEXT_PUBLIC_GA_ID=your_google_analytics_id
@@ -297,12 +297,11 @@ Contributions, issues, and feature requests are welcome! Feel free to check the 
 
 ## 👨‍💻 Author
 
-**Your Name**
+**Piyush Bajpai**
 
-- 🌐 Website: [yourwebsite.com](#)
-- 💼 LinkedIn: [Your LinkedIn](#)
-- 🐙 GitHub: [@yourusername](#)
-- 📧 Email: your.email@example.com
+- 💼 LinkedIn: [Piyush Bajpai](https://www.linkedin.com/in/piyush-bajpai-9b1a981bb/)
+- 🐙 GitHub: [@Piyushbajpai11](https://github.com/Piyushbajpai11)
+- 📧 Email: bajpaipiyush791@gmail.com
 
 ---
 
@@ -316,10 +315,10 @@ Contributions, issues, and feature requests are welcome! Feel free to check the 
 
 ## 📊 Project Status
 
-![GitHub last commit](https://img.shields.io/github/last-commit/yourusername/devops-portfolio?style=flat-square)
-![GitHub issues](https://img.shields.io/github/issues/yourusername/devops-portfolio?style=flat-square)
-![GitHub stars](https://img.shields.io/github/stars/yourusername/devops-portfolio?style=flat-square)
-![GitHub forks](https://img.shields.io/github/forks/yourusername/devops-portfolio?style=flat-square)
+![GitHub last commit](https://img.shields.io/github/last-commit/Piyushbajpai11/devops-portfolio?style=flat-square)
+![GitHub issues](https://img.shields.io/github/issues/Piyushbajpai11/devops-portfolio?style=flat-square)
+![GitHub stars](https://img.shields.io/github/stars/Piyushbajpai11/devops-portfolio?style=flat-square)
+![GitHub forks](https://img.shields.io/github/forks/Piyushbajpai11/devops-portfolio?style=flat-square)
 
 ---
 
@@ -327,6 +326,6 @@ Contributions, issues, and feature requests are welcome! Feel free to check the 
 
 **⭐ If you find this project helpful, please give it a star! ⭐**
 
-Made with ❤️ by a DevOps Engineer
+Made with ❤️ by Piyush Bajpai
 
 </div>

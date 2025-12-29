@@ -34,7 +34,7 @@ export default function Footer() {
             transition={{ duration: 0.5 }}
           >
             <h3 className="text-lg font-bold text-text-primary mb-4">
-              <span className="accent-gradient">DevOps</span> Portfolio
+              <span className="accent-gradient">Piyush Bajpai</span>
             </h3>
             <p className="text-text-secondary text-sm leading-relaxed">
               Building production-grade cloud infrastructure and CI/CD systems.
@@ -80,9 +80,9 @@ export default function Footer() {
             <h4 className="text-sm font-semibold text-text-primary mb-4">Connect</h4>
             <ul className="space-y-3 text-sm">
               {[
-                { href: 'mailto:contact@example.com', label: 'Email' },
-                { href: 'https://github.com', label: 'GitHub', external: true },
-                { href: 'https://linkedin.com', label: 'LinkedIn', external: true },
+                { href: 'mailto:bajpaipiyush791@gmail.com', label: 'Email' },
+                { href: 'https://github.com/Piyushbajpai11', label: 'GitHub', external: true },
+                { href: 'https://www.linkedin.com/in/piyush-bajpai-9b1a981bb/', label: 'LinkedIn', external: true },
               ].map((item, index) => (
                 <motion.li
                   key={item.href}
@@ -117,7 +117,7 @@ export default function Footer() {
           className="mt-12 pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center"
         >
           <p className="text-text-secondary text-sm">
-            © {currentYear} DevOps Portfolio. All rights reserved.
+            © {currentYear} Piyush Bajpai. All rights reserved.
           </p>
           <div className="flex space-x-6 mt-4 md:mt-0">
             {footerLinks.legal.map((link) => (

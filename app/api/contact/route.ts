@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
     // Example with Resend:
     // await resend.emails.send({
     //   from: 'contact@yourdomain.com',
-    //   to: 'your-email@example.com',
+    //   to: 'bajpaipiyush791@gmail.com',
     //   subject: `New Contact: ${inquiryType}`,
     //   html: `<p>Name: ${name}</p><p>Email: ${email}</p><p>Type: ${inquiryType}</p><p>Message: ${message}</p>`,
     // })
