@@ -106,7 +106,6 @@ authority/
 automation/
 branding/
 cicd/
-content/
 design/
 engineering/
 freelance/
@@ -122,12 +121,27 @@ research/
 seo/
 strategy/
 
-# Documentation markdown files (exclude all except README.md)
+# Content folder - exclude helper files in root, but keep projects and blog subfolders
+content/*.md
+content/about.md
+content/content-polish-checklist.md
+
+# Documentation markdown files (exclude all except README.md and essential content)
 *.md
 !README.md
+!content/projects/*.md
+!content/blog/*.md
 
-# Helper files
+# Helper and planning markdown files (explicitly listed)
+CURRENT_STATUS.md
 GIT_PUSH_CHECKLIST.md
+HOW_TO_ADD_RESUME.md
+NEXT_STEPS.md
+DESIGN_SYSTEM.md
+ENHANCEMENTS.md
+SETUP.md
+UPDATE_SUMMARY.md
+PROJECT_CASE_STUDY_FORMAT.md
 
 # Keep Requirements folder (as requested)
 !Requirements/

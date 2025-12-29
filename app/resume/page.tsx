@@ -2,6 +2,7 @@ import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import Container from '@/components/layout/Container'
 import Button from '@/components/ui/Button'
+import TechStackIcons from '@/components/common/TechStackIcons'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -13,15 +14,56 @@ export const metadata: Metadata = {
   },
 }
 
+const skills = {
+  cloud: [
+    'AWS (EC2, S3, RDS, Lambda, ECS, EKS)',
+    'GCP (GKE, Cloud Run)',
+    'Azure (AKS, App Service)',
+  ],
+  containers: [
+    'Docker',
+    'Kubernetes',
+    'Helm',
+    'Docker Compose',
+  ],
+  cicd: [
+    'GitHub Actions',
+    'Jenkins',
+    'GitLab CI',
+    'CircleCI',
+    'ArgoCD',
+  ],
+  iac: [
+    'Terraform',
+    'Ansible',
+    'CloudFormation',
+    'Pulumi',
+  ],
+  monitoring: [
+    'Prometheus',
+    'Grafana',
+    'ELK Stack',
+    'Loki',
+    'CloudWatch',
+    'Datadog',
+  ],
+  scripting: [
+    'Bash',
+    'Python',
+    'PowerShell',
+  ],
+}
+
 export default function Resume() {
   return (
     <>
       <Header />
       <main>
-        <section className="bg-background py-20">
-          <Container>
+        <section className="relative bg-background py-20 overflow-hidden">
+          <div className="absolute inset-0 grid-background opacity-20" />
+          <Container className="relative z-10">
             <div className="max-w-3xl mx-auto">
-              <h1 className="text-4xl font-bold text-text-primary mb-8">
+              <h1 className="text-4xl md:text-5xl font-bold text-text-primary mb-8">
                 Resume
               </h1>
               
@@ -46,69 +88,51 @@ export default function Resume() {
                 </section>
 
                 <section className="mb-12">
-                  <h2 className="text-2xl font-bold text-text-primary mb-4">
+                  <h2 className="text-2xl font-bold text-text-primary mb-6">
                     Core Skills
                   </h2>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                      <h3 className="text-lg font-semibold text-text-primary mb-2">
+                    <div className="surface-panel p-6 rounded-lg border border-border hover:border-accent-primary/30 transition-colors">
+                      <h3 className="text-lg font-semibold text-text-primary mb-4 flex items-center gap-2">
+                        <span className="text-2xl">☁️</span>
                         Cloud Platforms
                       </h3>
-                      <ul className="text-text-secondary list-disc list-inside space-y-1">
-                        <li>AWS (EC2, S3, RDS, Lambda, ECS, EKS)</li>
-                        <li>GCP (GKE, Cloud Run)</li>
-                        <li>Azure (AKS, App Service)</li>
-                      </ul>
+                      <TechStackIcons items={skills.cloud} />
                     </div>
-                    <div>
-                      <h3 className="text-lg font-semibold text-text-primary mb-2">
+                    <div className="surface-panel p-6 rounded-lg border border-border hover:border-accent-primary/30 transition-colors">
+                      <h3 className="text-lg font-semibold text-text-primary mb-4 flex items-center gap-2">
+                        <span className="text-2xl">🐳</span>
                         Container & Orchestration
                       </h3>
-                      <ul className="text-text-secondary list-disc list-inside space-y-1">
-                        <li>Docker</li>
-                        <li>Kubernetes</li>
-                        <li>Helm</li>
-                      </ul>
+                      <TechStackIcons items={skills.containers} />
                     </div>
-                    <div>
-                      <h3 className="text-lg font-semibold text-text-primary mb-2">
+                    <div className="surface-panel p-6 rounded-lg border border-border hover:border-accent-primary/30 transition-colors">
+                      <h3 className="text-lg font-semibold text-text-primary mb-4 flex items-center gap-2">
+                        <span className="text-2xl">⚙️</span>
                         CI/CD
                       </h3>
-                      <ul className="text-text-secondary list-disc list-inside space-y-1">
-                        <li>GitHub Actions</li>
-                        <li>Jenkins</li>
-                        <li>GitLab CI</li>
-                      </ul>
+                      <TechStackIcons items={skills.cicd} />
                     </div>
-                    <div>
-                      <h3 className="text-lg font-semibold text-text-primary mb-2">
+                    <div className="surface-panel p-6 rounded-lg border border-border hover:border-accent-primary/30 transition-colors">
+                      <h3 className="text-lg font-semibold text-text-primary mb-4 flex items-center gap-2">
+                        <span className="text-2xl">🏗️</span>
                         Infrastructure as Code
                       </h3>
-                      <ul className="text-text-secondary list-disc list-inside space-y-1">
-                        <li>Terraform</li>
-                        <li>Ansible</li>
-                        <li>CloudFormation</li>
-                      </ul>
+                      <TechStackIcons items={skills.iac} />
                     </div>
-                    <div>
-                      <h3 className="text-lg font-semibold text-text-primary mb-2">
+                    <div className="surface-panel p-6 rounded-lg border border-border hover:border-accent-primary/30 transition-colors">
+                      <h3 className="text-lg font-semibold text-text-primary mb-4 flex items-center gap-2">
+                        <span className="text-2xl">📊</span>
                         Monitoring & Observability
                       </h3>
-                      <ul className="text-text-secondary list-disc list-inside space-y-1">
-                        <li>Prometheus</li>
-                        <li>Grafana</li>
-                        <li>ELK Stack</li>
-                      </ul>
+                      <TechStackIcons items={skills.monitoring} />
                     </div>
-                    <div>
-                      <h3 className="text-lg font-semibold text-text-primary mb-2">
+                    <div className="surface-panel p-6 rounded-lg border border-border hover:border-accent-primary/30 transition-colors">
+                      <h3 className="text-lg font-semibold text-text-primary mb-4 flex items-center gap-2">
+                        <span className="text-2xl">💻</span>
                         Scripting & Automation
                       </h3>
-                      <ul className="text-text-secondary list-disc list-inside space-y-1">
-                        <li>Bash</li>
-                        <li>Python</li>
-                        <li>PowerShell</li>
-                      </ul>
+                      <TechStackIcons items={skills.scripting} />
                     </div>
                   </div>
                 </section>
@@ -140,4 +164,3 @@ export default function Resume() {
     </>
   )
 }
-

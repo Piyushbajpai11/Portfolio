@@ -1,59 +1,46 @@
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import Container from '@/components/layout/Container'
-import Badge from '@/components/ui/Badge'
 import Button from '@/components/ui/Button'
+import ToolBadge from '@/components/common/ToolBadge'
+import AnimatedSection from '@/components/projects/AnimatedSection'
+import AnimatedTitle from '@/components/projects/AnimatedTitle'
+import AnimatedButton from '@/components/projects/AnimatedButton'
 import { notFound } from 'next/navigation'
+import { getProjectBySlug, getProjectSlugs } from '@/lib/markdown'
 import type { Metadata } from 'next'
 
-export const metadata: Metadata = {
-  title: 'Case Study | DevOps Project',
-  description: 'Detailed case study of a DevOps project implementation.',
+export async function generateStaticParams() {
+  const slugs = getProjectSlugs()
+  return slugs.map((slug) => ({
+    slug: slug.replace('project-', '').replace('-', '-'),
+  }))
 }
 
-const caseStudies: Record<string, any> = {
-  'cloud-infrastructure': {
-    title: 'Cloud Infrastructure Automation for Scalable Web Platform',
-    problem: 'A growing web platform was facing challenges with manual infrastructure deployment, inconsistent environments, scaling limitations, and high operational overhead. Deployments were error-prone and time-consuming.',
-    solution: 'Implemented a complete Infrastructure as Code solution using Terraform to automate provisioning across multiple AWS regions. Designed a scalable architecture with auto-scaling groups, load balancers, and managed databases. Integrated monitoring with Prometheus and Grafana for real-time visibility.',
-    architecture: 'The architecture consists of multiple tiers: Application Load Balancers distributing traffic to auto-scaling EC2 instances, RDS databases with read replicas, S3 for static assets, CloudFront for CDN, and a comprehensive monitoring stack. All infrastructure is defined as code and version-controlled.',
-    tools: ['AWS (EC2, RDS, S3, CloudFront)', 'Terraform', 'Kubernetes', 'Prometheus', 'Grafana', 'GitHub Actions'],
-    outcome: 'Reduced deployment time by 80%, achieved 99.9% uptime, and enabled horizontal scaling to handle 10x traffic. Infrastructure changes are now version-controlled and reproducible.',
-    learnings: [
-      'Infrastructure as Code is essential for reliability and reproducibility',
-      'Automated scaling prevents both over-provisioning and under-provisioning',
-      'Comprehensive monitoring is critical for production systems',
-      'Version-controlled infrastructure enables safe experimentation',
-    ],
-  },
-  'cicd-kubernetes': {
-    title: 'CI/CD + Kubernetes Deployment Pipeline',
-    problem: 'Manual deployment processes were causing deployment failures, inconsistent release cycles, lack of automated testing, and difficulty rolling back when issues occurred.',
-    solution: 'Built a complete CI/CD pipeline using GitHub Actions that automates testing, building Docker images, and deploying to Kubernetes clusters. Implemented automated testing at multiple stages, containerization with Docker, and Helm charts for Kubernetes deployments. Added ArgoCD for GitOps-based continuous deployment.',
-    architecture: 'The pipeline follows a multi-stage approach: source code triggers → automated testing → Docker image build → security scanning → push to container registry → Helm chart deployment to Kubernetes → automated smoke tests → rollback capability on failure.',
-    tools: ['GitHub Actions', 'Docker', 'Kubernetes', 'Helm', 'ArgoCD', 'Prometheus'],
-    outcome: 'Deployment frequency increased from weekly to multiple times per day. Failure rate reduced by 90%, and recovery time improved from hours to minutes. Developer productivity increased significantly.',
-    learnings: [
-      'Automated testing at every stage prevents bad code from reaching production',
-      'Containerization ensures consistency across environments',
-      'GitOps approach provides better visibility and control',
-      'Rollback strategies are essential for production confidence',
-    ],
-  },
-  'monitoring-stack': {
-    title: 'Monitoring Stack & Observability Implementation',
-    problem: 'Limited visibility into system behavior, reactive incident response, lack of comprehensive logging, and no centralized monitoring made it difficult to understand system health and troubleshoot issues.',
-    solution: 'Deployed a full observability stack with Prometheus for metrics collection, Grafana for visualization, ELK Stack for log aggregation, and Alertmanager for proactive alerting. Implemented distributed tracing and created comprehensive dashboards for different stakeholders.',
-    architecture: 'Metrics are collected by Prometheus from various exporters, logs are aggregated in ELK Stack, and traces are collected via OpenTelemetry. Grafana provides unified visualization, and Alertmanager sends alerts based on defined rules. All components run in Kubernetes.',
-    tools: ['Prometheus', 'Grafana', 'ELK Stack', 'Loki', 'Alertmanager', 'Jaeger', 'Kubernetes'],
-    outcome: 'Incident detection time reduced from hours to minutes. Mean time to resolution improved by 70%. Proactive problem identification prevents 50+ potential incidents monthly. Better system understanding enables data-driven decisions.',
-    learnings: [
-      'Observability (metrics, logs, traces) provides complete system understanding',
-      'Proactive alerting prevents incidents from impacting users',
-      'Dashboards should be tailored to different stakeholder needs',
-      'Alert fatigue is a real problem—focus on actionable alerts',
-    ],
-  },
+const slugMap: Record<string, string> = {
+  'cloud-infrastructure': 'project-01',
+  'cicd-kubernetes': 'project-02',
+  'monitoring-stack': 'project-03',
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: { slug: string }
+}): Promise<Metadata> {
+  const fileSlug = slugMap[params.slug] || params.slug
+  const project = getProjectBySlug(fileSlug)
+  
+  if (!project) {
+    return {
+      title: 'Case Study Not Found',
+    }
+  }
+
+  return {
+    title: `${project.title} | Case Study`,
+    description: `Detailed case study: ${project.problem.context.substring(0, 150)}...`,
+  }
 }
 
 export default function CaseStudyPage({
@@ -61,9 +48,10 @@ export default function CaseStudyPage({
 }: {
   params: { slug: string }
 }) {
-  const caseStudy = caseStudies[params.slug]
+  const fileSlug = slugMap[params.slug] || params.slug
+  const project = getProjectBySlug(fileSlug)
 
-  if (!caseStudy) {
+  if (!project) {
     notFound()
   }
 
@@ -71,84 +59,243 @@ export default function CaseStudyPage({
     <>
       <Header />
       <main>
-        <section className="bg-background py-20">
-          <Container>
+        <section className="relative bg-background py-20 overflow-hidden">
+          <div className="absolute inset-0 grid-background opacity-20" />
+          <Container className="relative z-10">
             <div className="max-w-4xl mx-auto">
-              <Button href="/portfolio" variant="outline" className="mb-8">
-                ← Back to Portfolio
-              </Button>
-
-              <h1 className="text-4xl md:text-5xl font-bold text-text-primary mb-6">
-                {caseStudy.title}
-              </h1>
-
-              <div className="prose prose-lg max-w-none">
-                <section className="mb-12">
-                  <h2 className="text-2xl font-bold text-text-primary mb-4">
-                    Problem
-                  </h2>
-                  <p className="text-text-secondary text-lg leading-relaxed">
-                    {caseStudy.problem}
-                  </p>
-                </section>
-
-                <section className="mb-12">
-                  <h2 className="text-2xl font-bold text-text-primary mb-4">
-                    Solution
-                  </h2>
-                  <p className="text-text-secondary text-lg leading-relaxed">
-                    {caseStudy.solution}
-                  </p>
-                </section>
-
-                <section className="mb-12">
-                  <h2 className="text-2xl font-bold text-text-primary mb-4">
-                    Architecture
-                  </h2>
-                  <p className="text-text-secondary text-lg leading-relaxed">
-                    {caseStudy.architecture}
-                  </p>
-                </section>
-
-                <section className="mb-12">
-                  <h2 className="text-2xl font-bold text-text-primary mb-4">
-                    Tools Used
-                  </h2>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {caseStudy.tools.map((tool: string) => (
-                      <Badge key={tool} variant="info">
-                        {tool}
-                      </Badge>
-                    ))}
-                  </div>
-                </section>
-
-                <section className="mb-12">
-                  <h2 className="text-2xl font-bold text-text-primary mb-4">
-                    Outcome
-                  </h2>
-                  <p className="text-text-secondary text-lg leading-relaxed">
-                    {caseStudy.outcome}
-                  </p>
-                </section>
-
-                <section className="mb-12">
-                  <h2 className="text-2xl font-bold text-text-primary mb-4">
-                    Key Learnings
-                  </h2>
-                  <ul className="list-disc list-inside text-text-secondary text-lg space-y-2">
-                    {caseStudy.learnings.map((learning: string, index: number) => (
-                      <li key={index}>{learning}</li>
-                    ))}
-                  </ul>
-                </section>
+              <div className="mb-8">
+                <Button href="/portfolio" variant="outline">
+                  ← Back to Portfolio
+                </Button>
               </div>
 
-              <div className="mt-12 pt-8 border-t border-border">
+              <AnimatedTitle
+                delay={0.1}
+                className="text-4xl md:text-5xl font-bold text-text-primary mb-12 bg-gradient-to-r from-text-primary to-text-primary/70 bg-clip-text"
+              >
+                {project.title}
+              </AnimatedTitle>
+
+              {/* Problem Section */}
+              <AnimatedSection delay={0} className="mb-12 surface-panel p-8 rounded-xl border border-border hover:border-accent-primary/30 transition-all duration-300 shadow-lg hover:shadow-xl">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-1 h-8 bg-gradient-to-b from-accent-primary to-accent-secondary rounded-full" />
+                  <h2 className="text-2xl font-bold text-text-primary">
+                    Problem
+                  </h2>
+                </div>
+                <div className="mb-6">
+                  <h3 className="text-lg font-semibold text-accent-primary mb-3">
+                    Challenge:
+                  </h3>
+                  <ul className="list-none space-y-3">
+                    {project.problem.challenge.map((challenge, index) => (
+                      <li key={index} className="flex items-start gap-3">
+                        <span className="text-accent-primary mt-1.5">▸</span>
+                        <span className="text-text-secondary leading-relaxed flex-1">{challenge}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="pt-4 border-t border-border">
+                  <h3 className="text-lg font-semibold text-accent-primary mb-3">
+                    Context:
+                  </h3>
+                  <p className="text-text-secondary leading-relaxed text-lg">
+                    {project.problem.context}
+                  </p>
+                </div>
+              </AnimatedSection>
+
+              {/* Solution Section */}
+              <AnimatedSection delay={0.1} className="mb-12 surface-panel p-8 rounded-xl border border-border hover:border-accent-primary/30 transition-all duration-300 shadow-lg hover:shadow-xl">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-1 h-8 bg-gradient-to-b from-accent-primary to-accent-secondary rounded-full" />
+                  <h2 className="text-2xl font-bold text-text-primary">
+                    Solution
+                  </h2>
+                </div>
+                <div className="mb-6">
+                  <h3 className="text-lg font-semibold text-accent-primary mb-3">
+                    Approach:
+                  </h3>
+                  <ul className="list-none space-y-3 mb-6">
+                    {project.solution.approach.map((item, index) => (
+                      <li key={index} className="flex items-start gap-3">
+                        <span className="text-accent-primary mt-1.5">▸</span>
+                        <span className="text-text-secondary leading-relaxed flex-1">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="mb-6 pt-4 border-t border-border">
+                  <h3 className="text-lg font-semibold text-accent-primary mb-3">
+                    Implementation:
+                  </h3>
+                  <p className="text-text-secondary leading-relaxed text-lg mb-4">
+                    {project.solution.implementation}
+                  </p>
+                  {project.solution.keyImprovements && (
+                    <>
+                      <h4 className="text-md font-semibold text-text-primary mb-3 mt-4">
+                        Key Improvements:
+                      </h4>
+                      <ul className="list-none space-y-2">
+                        {project.solution.keyImprovements.map((item, index) => (
+                          <li key={index} className="flex items-start gap-3">
+                            <span className="text-accent-primary mt-1.5 text-sm">•</span>
+                            <span className="text-text-secondary leading-relaxed flex-1">{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                </div>
+              </AnimatedSection>
+
+              {/* Architecture Section */}
+              <AnimatedSection delay={0.2} className="mb-12 surface-panel p-8 rounded-xl border border-border hover:border-accent-primary/30 transition-all duration-300 shadow-lg hover:shadow-xl">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-1 h-8 bg-gradient-to-b from-accent-primary to-accent-secondary rounded-full" />
+                  <h2 className="text-2xl font-bold text-text-primary">
+                    Architecture
+                  </h2>
+                </div>
+                <div className="mb-6">
+                  <h3 className="text-lg font-semibold text-accent-primary mb-3">
+                    Components:
+                  </h3>
+                  <ul className="list-none space-y-3 mb-6">
+                    {project.architecture.components.map((component, index) => (
+                      <li key={index} className="flex items-start gap-3">
+                        <span className="text-accent-primary mt-1.5">▸</span>
+                        <span className="text-text-secondary leading-relaxed flex-1">{component}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="mb-6 pt-4 border-t border-border">
+                  <h3 className="text-lg font-semibold text-accent-primary mb-3">
+                    Flow:
+                  </h3>
+                  <div className="bg-panel p-4 rounded-lg border border-border font-mono text-sm text-text-secondary overflow-x-auto">
+                    <pre className="whitespace-pre-wrap">{project.architecture.flow}</pre>
+                  </div>
+                </div>
+                {project.architecture.diagram && (
+                  <div className="pt-4 border-t border-border">
+                    <h3 className="text-lg font-semibold text-accent-primary mb-3">
+                      Diagram:
+                    </h3>
+                    <div className="bg-panel p-4 rounded-lg border border-border">
+                      <div className="text-text-secondary leading-relaxed whitespace-pre-line">
+                        {project.architecture.diagram.split('\n').map((line, index) => (
+                          <p key={index} className="mb-1">{line}</p>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </AnimatedSection>
+
+              {/* Tools Section with Icons */}
+              <AnimatedSection delay={0.3} className="mb-12 surface-panel p-8 rounded-xl border border-border hover:border-accent-primary/30 transition-all duration-300 shadow-lg hover:shadow-xl">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-1 h-8 bg-gradient-to-b from-accent-primary to-accent-secondary rounded-full" />
+                  <h2 className="text-2xl font-bold text-text-primary">
+                    Tools Used
+                  </h2>
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  {project.tools.map((tool, index) => (
+                    <ToolBadge key={index} tool={tool} index={index} />
+                  ))}
+                </div>
+              </AnimatedSection>
+
+              {/* Outcome Section */}
+              <AnimatedSection delay={0.4} className="mb-12 surface-panel p-8 rounded-xl border border-border hover:border-accent-primary/30 transition-all duration-300 shadow-lg hover:shadow-xl">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-1 h-8 bg-gradient-to-b from-accent-primary to-accent-secondary rounded-full" />
+                  <h2 className="text-2xl font-bold text-text-primary">
+                    Outcome
+                  </h2>
+                </div>
+                <div className="mb-6">
+                  <h3 className="text-lg font-semibold text-accent-primary mb-3">
+                    Results:
+                  </h3>
+                  <ul className="list-none space-y-3 mb-6">
+                    {project.outcome.results.map((result, index) => (
+                      <li key={index} className="flex items-start gap-3">
+                        <span className="text-accent-primary mt-1.5">✓</span>
+                        <span className="text-text-secondary leading-relaxed flex-1 text-lg">{result}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="pt-4 border-t border-border">
+                  <h3 className="text-lg font-semibold text-accent-primary mb-3">
+                    Impact:
+                  </h3>
+                  <p className="text-text-secondary leading-relaxed text-lg">
+                    {project.outcome.impact}
+                  </p>
+                </div>
+              </AnimatedSection>
+
+              {/* Learnings Section */}
+              <AnimatedSection delay={0.5} className="mb-12 surface-panel p-8 rounded-xl border border-border hover:border-accent-primary/30 transition-all duration-300 shadow-lg hover:shadow-xl">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-1 h-8 bg-gradient-to-b from-accent-primary to-accent-secondary rounded-full" />
+                  <h2 className="text-2xl font-bold text-text-primary">
+                    Key Learnings
+                  </h2>
+                </div>
+                <div className="mb-6">
+                  <h3 className="text-lg font-semibold text-accent-primary mb-3">
+                    Key Insights:
+                  </h3>
+                  <ul className="list-none space-y-3 mb-6">
+                    {project.learnings.insights.map((insight, index) => (
+                      <li key={index} className="flex items-start gap-3">
+                        <span className="text-accent-primary mt-1.5">▸</span>
+                        <span className="text-text-secondary leading-relaxed flex-1">{insight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                {project.learnings.challenges && project.learnings.challenges.length > 0 && (
+                  <div className="pt-4 border-t border-border">
+                    <h3 className="text-lg font-semibold text-accent-primary mb-4">
+                      Challenges Overcome:
+                    </h3>
+                    <div className="space-y-4">
+                      {project.learnings.challenges.map((challenge, index) => (
+                        <div
+                          key={index}
+                          className="bg-panel p-5 rounded-lg border border-border hover:border-accent-primary/30 transition-all"
+                        >
+                          <p className="text-text-primary font-semibold mb-2 flex items-start gap-2">
+                            <span className="text-accent-primary">⚡</span>
+                            <span>Challenge: {challenge.challenge}</span>
+                          </p>
+                          <p className="text-text-secondary ml-6">
+                            <span className="font-semibold text-accent-primary">Solution:</span>{' '}
+                            {challenge.solution}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </AnimatedSection>
+
+              <AnimatedButton delay={0.6} className="mt-12 pt-8 border-t border-border">
                 <Button href="/contact" variant="primary">
                   Interested in Similar Solutions? Contact Me
                 </Button>
-              </div>
+              </AnimatedButton>
             </div>
           </Container>
         </section>
@@ -157,4 +304,3 @@ export default function CaseStudyPage({
     </>
   )
 }
-
