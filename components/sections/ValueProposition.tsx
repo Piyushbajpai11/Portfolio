@@ -7,21 +7,27 @@ import Card from '../ui/Card'
 
 const capabilities = [
   {
-    title: 'Cloud Infrastructure',
-    description: 'Design and deploy scalable, reliable cloud architectures on AWS, GCP, and Azure. Production-ready infrastructure that handles real-world traffic patterns.',
-    tools: 'AWS · Terraform · Kubernetes',
+    title: 'Cloud Infrastructure Setup',
+    description: 'I help businesses design, deploy and manage scalable, secure cloud infrastructure. From AWS setup to VPC, networking, and security best practices.',
+    tools: 'AWS · VPC · Networking · Security',
     icon: '☁️',
   },
   {
-    title: 'CI/CD Automation',
-    description: 'Build automated deployment pipelines that reduce deployment time from hours to minutes while maintaining quality gates and rollback capabilities.',
-    tools: 'GitHub Actions · Jenkins · GitLab CI',
+    title: 'CI/CD Pipeline Automation',
+    description: 'I implement CI/CD pipelines to automate testing, building and deployments, improving reliability and speed. Using GitHub Actions, GitLab CI, and Jenkins.',
+    tools: 'GitHub Actions · GitLab CI · Jenkins',
     icon: '⚙️',
   },
   {
-    title: 'Reliability & Monitoring',
-    description: 'Implement comprehensive observability systems with metrics, logs, and tracing. Prevent problems before they impact users with proactive monitoring.',
-    tools: 'Prometheus · Grafana · ELK Stack',
+    title: 'Docker & Containerization',
+    description: 'I containerize applications using Docker and prepare them for scalable deployment. Modernize your apps, ease deployment, and improve portability.',
+    tools: 'Docker · Container Registry · Multi-stage Builds',
+    icon: '🐳',
+  },
+  {
+    title: 'Kubernetes & Monitoring',
+    description: 'I deploy Kubernetes environments and implement monitoring, alerting and logging systems. Prometheus, Grafana, ELK Stack for production reliability.',
+    tools: 'Kubernetes · Prometheus · Grafana · ELK',
     icon: '📊',
   },
 ]
@@ -42,7 +48,7 @@ export default function ValueProposition() {
             subtitle="Building reliable infrastructure that powers modern applications"
           />
         </motion.div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {capabilities.map((capability, index) => (
             <motion.div
               key={index}

@@ -21,9 +21,9 @@ yarn.lock
 .next/
 out/
 build/
+dist/
 
 # Production
-dist/
 *.tsbuildinfo
 next-env.d.ts
 
@@ -122,15 +122,17 @@ research/
 seo/
 strategy/
 
-# Documentation markdown files (keep README.md and LICENSE)
-DESIGN_SYSTEM.md
-ENHANCEMENTS.md
-SETUP.md
+# Documentation markdown files (exclude all except README.md)
+*.md
+!README.md
+
+# Helper files
+GIT_PUSH_CHECKLIST.md
 
 # Keep Requirements folder (as requested)
 !Requirements/
 
-# Keep essential files
+# Keep essential config files
 !.eslintrc.json
 !.gitignore
 !README.md

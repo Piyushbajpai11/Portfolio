@@ -9,43 +9,55 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Services | DevOps Consulting & Cloud Infrastructure',
-  description: 'DevOps services including cloud infrastructure, CI/CD automation, Kubernetes deployments, monitoring, and cost optimization for startups and businesses.',
+  description: 'DevOps services including cloud infrastructure setup, CI/CD automation, Docker containerization, Kubernetes deployment, monitoring setup, and cost optimization.',
   openGraph: {
     title: 'Services | DevOps Consulting',
-    description: 'Professional DevOps services for cloud infrastructure, CI/CD, Kubernetes, and monitoring.',
+    description: 'Professional DevOps services for cloud infrastructure, CI/CD, Docker, Kubernetes, and monitoring.',
   },
 }
 
 const services = [
   {
-    title: 'Cloud Infrastructure & Deployment',
-    description: 'Design and deploy production-ready cloud infrastructure on AWS, GCP, or Azure. From initial setup to scaling, I ensure your infrastructure is reliable, secure, and cost-effective.',
-    tools: ['AWS', 'Terraform', 'CloudFormation', 'Networking'],
-    outcome: 'Production-ready infrastructure that scales with your business',
+    title: 'Cloud Infrastructure Setup & Deployment',
+    description: 'I help businesses design, deploy and manage scalable, secure cloud infrastructure. From initial setup to ongoing management, ensuring your infrastructure is reliable, secure, and cost-effective.',
+    tools: ['AWS', 'VPC', 'Networking', 'Security Best Practices', 'Reliability Setup'],
+    outcome: 'Production-ready cloud infrastructure that scales with your business and follows security best practices',
+    icon: '☁️',
   },
   {
-    title: 'CI/CD Automation',
-    description: 'Build automated deployment pipelines that reduce risk and accelerate releases. Automated testing, quality gates, and rollback strategies ensure reliable deployments.',
-    tools: ['GitHub Actions', 'Jenkins', 'GitLab CI', 'ArgoCD'],
-    outcome: 'Faster, safer deployments with reduced manual effort',
+    title: 'CI/CD Pipeline Development & Automation',
+    description: 'I implement CI/CD pipelines to automate testing, building and deployments, improving reliability and speed. Reduce deployment time from hours to minutes while maintaining quality gates.',
+    tools: ['GitHub Actions', 'GitLab CI', 'Jenkins', 'Automated Testing', 'Quality Gates'],
+    outcome: 'Faster, safer deployments with automated testing and reduced manual effort',
+    icon: '⚙️',
   },
   {
-    title: 'Kubernetes & Container Orchestration',
-    description: 'Containerize applications and deploy to production Kubernetes clusters. From cluster design to day-to-day operations, ensuring applications run reliably at scale.',
-    tools: ['Kubernetes', 'Docker', 'Helm', 'Container Registry'],
-    outcome: 'Scalable containerized applications with production-grade orchestration',
+    title: 'Docker & Containerization Services',
+    description: 'I containerize applications using Docker and prepare them for scalable deployment. Modernize your apps, ease deployment, and improve portability across environments.',
+    tools: ['Docker', 'Container Registry', 'Docker Compose', 'Multi-stage Builds'],
+    outcome: 'Containerized applications ready for scalable deployment with improved portability',
+    icon: '🐳',
   },
   {
-    title: 'Monitoring & Reliability',
-    description: 'Implement comprehensive observability systems with metrics, logs, and tracing. Proactive alerting and dashboards help prevent problems before they impact users.',
-    tools: ['Prometheus', 'Grafana', 'ELK Stack', 'Alertmanager'],
-    outcome: 'Full visibility into system behavior with proactive incident prevention',
+    title: 'Kubernetes Setup & Configuration',
+    description: 'I deploy and configure Kubernetes environments for scalable application orchestration. Even basic managed Kubernetes setup provides significant value for application scalability.',
+    tools: ['Kubernetes', 'Helm', 'Kubernetes Manifests', 'Cluster Management'],
+    outcome: 'Scalable Kubernetes environments for production application orchestration',
+    icon: '☸️',
   },
   {
-    title: 'Cost Optimization',
-    description: 'Analyze and optimize cloud spending without sacrificing performance. Right-sizing resources, eliminating waste, and implementing cost-effective architectures.',
-    tools: ['Cloud Cost Analysis', 'Resource Optimization', 'Reserved Instances'],
+    title: 'Monitoring & Logging Setup',
+    description: 'I implement monitoring, alerting and logging systems to maintain reliability and reduce downtime. This demonstrates professional production mindset and real DevOps expertise.',
+    tools: ['Prometheus', 'Grafana', 'Loki', 'ELK Stack', 'CloudWatch', 'Alerting'],
+    outcome: 'Comprehensive observability with proactive incident prevention and system reliability',
+    icon: '📊',
+  },
+  {
+    title: 'Cloud Cost Optimization',
+    description: 'I help reduce cloud costs without affecting performance. Even basic awareness and optimization can significantly reduce infrastructure spending, especially valuable for startups.',
+    tools: ['Cost Analysis', 'Resource Right-sizing', 'Reserved Instances', 'Optimization Strategies'],
     outcome: 'Reduced cloud costs while maintaining or improving performance',
+    icon: '💰',
   },
 ]
 
@@ -54,56 +66,42 @@ export default function Services() {
     <>
       <Header />
       <main>
-        <section className="bg-background py-20">
-          <Container>
+        <section className="relative bg-background py-20 overflow-hidden">
+          <div className="absolute inset-0 grid-background opacity-20" />
+          <Container className="relative z-10">
             <SectionHeading
               title="DevOps Services"
-              subtitle="Building reliable infrastructure that delivers business value"
+              subtitle="Professional services to help your business scale, automate, and optimize"
             />
             <div className="max-w-3xl mx-auto mb-12">
-              <div className="prose prose-lg max-w-none text-center">
-                <p className="text-text-secondary text-lg">
-                  I help startups, SaaS companies, and growing businesses build and maintain production-grade DevOps infrastructure. Whether you're establishing DevOps practices, scaling infrastructure, or optimizing costs, I bring the expertise to make it happen.
-                </p>
-              </div>
+              <p className="text-text-secondary text-lg text-center leading-relaxed">
+                I provide DevOps services that help businesses build reliable, scalable infrastructure. Whether you're a startup establishing DevOps practices or a growing company optimizing costs, I bring the expertise to make it happen.
+              </p>
             </div>
           </Container>
         </section>
 
-        <section className="bg-section-bg py-20">
-          <Container>
+        <section className="relative bg-surface py-20 overflow-hidden">
+          <div className="absolute inset-0 grid-background opacity-10" />
+          <Container className="relative z-10">
             <h2 className="text-3xl font-bold text-text-primary mb-4 text-center">
-              Who This Is For
+              Services I Offer
             </h2>
-            <div className="max-w-3xl mx-auto mb-12">
-              <ul className="list-disc list-inside text-text-secondary text-lg space-y-2">
-                <li>Startups needing to establish DevOps practices</li>
-                <li>SaaS companies scaling infrastructure</li>
-                <li>Businesses migrating to the cloud</li>
-                <li>Teams needing DevOps maturity and automation</li>
-                <li>Organizations optimizing cloud costs</li>
-              </ul>
-            </div>
-          </Container>
-        </section>
-
-        <section className="bg-background py-20">
-          <Container>
-            <h2 className="text-3xl font-bold text-text-primary mb-12 text-center">
-              Services
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
               {services.map((service, index) => (
-                <Card key={index} hover className="h-full flex flex-col">
-                  <h3 className="text-xl font-bold text-text-primary mb-3">
+                <Card key={index} hover className="h-full flex flex-col group">
+                  <div className="text-4xl mb-4 transform group-hover:scale-110 transition-transform duration-300">
+                    {service.icon}
+                  </div>
+                  <h3 className="text-xl font-semibold text-text-primary mb-3 group-hover:text-accent-primary transition-colors">
                     {service.title}
                   </h3>
-                  <p className="text-text-secondary mb-4 flex-1">
+                  <p className="text-text-secondary mb-4 flex-1 leading-relaxed">
                     {service.description}
                   </p>
                   <div className="mb-4">
                     <p className="text-sm font-semibold text-text-primary mb-2">
-                      Tools:
+                      Tools & Technologies:
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {service.tools.map((tool) => (
@@ -114,7 +112,7 @@ export default function Services() {
                     </div>
                   </div>
                   <div className="pt-4 border-t border-border">
-                    <p className="text-sm font-semibold text-text-primary mb-1">
+                    <p className="text-sm font-semibold text-accent-primary mb-1">
                       Outcome:
                     </p>
                     <p className="text-text-secondary text-sm">
@@ -127,43 +125,44 @@ export default function Services() {
           </Container>
         </section>
 
-        <section className="bg-section-bg py-20">
-          <Container>
+        <section className="relative bg-background py-20 overflow-hidden">
+          <div className="absolute inset-0 grid-background opacity-20" />
+          <Container className="relative z-10">
             <h2 className="text-3xl font-bold text-text-primary mb-8 text-center">
-              Why Work With Me
+              Who This Is For
             </h2>
             <div className="max-w-3xl mx-auto">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <Card>
-                  <h3 className="text-lg font-bold text-text-primary mb-2">
-                    Reliability Focus
+                  <h3 className="text-lg font-semibold text-text-primary mb-2">
+                    Startups
                   </h3>
-                  <p className="text-text-secondary text-sm">
-                    Systems designed to fail gracefully and recover automatically. Uptime and reliability are priorities.
+                  <p className="text-text-secondary text-sm leading-relaxed">
+                    Establishing DevOps practices from the ground up. Building scalable infrastructure that grows with your business.
                   </p>
                 </Card>
                 <Card>
-                  <h3 className="text-lg font-bold text-text-primary mb-2">
-                    Engineering Discipline
+                  <h3 className="text-lg font-semibold text-text-primary mb-2">
+                    Growing Companies
                   </h3>
-                  <p className="text-text-secondary text-sm">
-                    Infrastructure as Code, comprehensive documentation, and maintainable solutions. No shortcuts.
+                  <p className="text-text-secondary text-sm leading-relaxed">
+                    Scaling infrastructure, automating deployments, and optimizing costs as you grow.
                   </p>
                 </Card>
                 <Card>
-                  <h3 className="text-lg font-bold text-text-primary mb-2">
-                    Business Alignment
+                  <h3 className="text-lg font-semibold text-text-primary mb-2">
+                    Teams Needing DevOps Maturity
                   </h3>
-                  <p className="text-text-secondary text-sm">
-                    Understanding how infrastructure decisions impact business outcomes—uptime, cost, velocity, and customer experience.
+                  <p className="text-text-secondary text-sm leading-relaxed">
+                    Implementing CI/CD, containerization, and monitoring to improve development velocity and reliability.
                   </p>
                 </Card>
                 <Card>
-                  <h3 className="text-lg font-bold text-text-primary mb-2">
-                    DevOps Mindset
+                  <h3 className="text-lg font-semibold text-text-primary mb-2">
+                    Cost-Conscious Businesses
                   </h3>
-                  <p className="text-text-secondary text-sm">
-                    Automation-first approach, continuous improvement, and collaboration. Building systems that enable teams.
+                  <p className="text-text-secondary text-sm leading-relaxed">
+                    Optimizing cloud spending without sacrificing performance. Reducing infrastructure costs while maintaining reliability.
                   </p>
                 </Card>
               </div>
@@ -171,14 +170,60 @@ export default function Services() {
           </Container>
         </section>
 
-        <section className="bg-background py-20">
-          <Container>
+        <section className="relative bg-surface py-20 overflow-hidden">
+          <div className="absolute inset-0 grid-background opacity-10" />
+          <Container className="relative z-10">
+            <h2 className="text-3xl font-bold text-text-primary mb-8 text-center">
+              Why Work With Me
+            </h2>
+            <div className="max-w-3xl mx-auto">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Card>
+                  <h3 className="text-lg font-semibold text-text-primary mb-2">
+                    Real DevOps Credibility
+                  </h3>
+                  <p className="text-text-secondary text-sm leading-relaxed">
+                    Focus on production-ready infrastructure, security best practices, and reliability. Not just tools—real DevOps mindset.
+                  </p>
+                </Card>
+                <Card>
+                  <h3 className="text-lg font-semibold text-text-primary mb-2">
+                    Professional Production Mindset
+                  </h3>
+                  <p className="text-text-secondary text-sm leading-relaxed">
+                    Monitoring, logging, and alerting are not afterthoughts—they're essential. This demonstrates real DevOps expertise.
+                  </p>
+                </Card>
+                <Card>
+                  <h3 className="text-lg font-semibold text-text-primary mb-2">
+                    Practical & Understandable
+                  </h3>
+                  <p className="text-text-secondary text-sm leading-relaxed">
+                    Services explained in business terms. You understand what you're getting and why it matters.
+                  </p>
+                </Card>
+                <Card>
+                  <h3 className="text-lg font-semibold text-text-primary mb-2">
+                    Value-Focused
+                  </h3>
+                  <p className="text-text-secondary text-sm leading-relaxed">
+                    From cost optimization to reliability improvements, every service delivers measurable business value.
+                  </p>
+                </Card>
+              </div>
+            </div>
+          </Container>
+        </section>
+
+        <section className="relative bg-background py-20 overflow-hidden">
+          <div className="absolute inset-0 grid-background opacity-20" />
+          <Container className="relative z-10">
             <div className="text-center">
               <h2 className="text-3xl font-bold text-text-primary mb-4">
                 Ready to Get Started?
               </h2>
-              <p className="text-text-secondary text-lg mb-8 max-w-2xl mx-auto">
-                Let's discuss how I can help with your DevOps needs. Whether it's infrastructure setup, CI/CD automation, or ongoing support, I'm here to help.
+              <p className="text-text-secondary text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
+                Let's discuss how I can help with your DevOps needs. Whether it's infrastructure setup, CI/CD automation, containerization, or cost optimization, I'm here to help.
               </p>
               <Button href="/contact" variant="primary">
                 Contact Me
